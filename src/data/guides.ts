@@ -50,9 +50,9 @@ Every formula starts with an equals sign (\`=\`). After that, you can use:
 
 ### Reference Types
 
-- **Relative**: \`A1\` – Changes when copied
-- **Absolute**: \`$A$1\` – Stays fixed when copied
-- **Mixed**: \`$A1\` or \`A$1\` – Partially fixed
+- **Relative**: \`A1\`: Changes when copied
+- **Absolute**: \`$A$1\`: Stays fixed when copied
+- **Mixed**: \`$A1\` or \`A$1\`: Partially fixed
 
 Use **F4** to toggle between reference types while editing.
 
@@ -64,7 +64,7 @@ Use **F4** to toggle between reference types while editing.
 
 These functions perform calculations on numbers.
 
-### SUM – Add Numbers
+### SUM: Add Numbers
 
 \`\`\`
 =SUM(A1:A10)           // Sum a range
@@ -72,7 +72,7 @@ These functions perform calculations on numbers.
 =SUM(A:A)              // Sum entire column
 \`\`\`
 
-### SUMIF / SUMIFS – Conditional Sum
+### SUMIF / SUMIFS: Conditional Sum
 
 \`\`\`
 =SUMIF(range, criteria, sum_range)
@@ -83,7 +83,7 @@ These functions perform calculations on numbers.
 =SUMIFS(C:C, A:A, "North", B:B, ">1000")  // Multiple conditions
 \`\`\`
 
-### AVERAGE – Calculate Mean
+### AVERAGE: Calculate Mean
 
 \`\`\`
 =AVERAGE(A1:A10)
@@ -287,7 +287,7 @@ Working with dates and times.
 
 Decision-making formulas.
 
-### IF – Basic Condition
+### IF: Basic Condition
 
 \`\`\`
 =IF(condition, value_if_true, value_if_false)
@@ -302,7 +302,7 @@ Decision-making formulas.
 =IF(A1>100, "High", IF(A1>50, "Medium", "Low"))
 \`\`\`
 
-### IFS – Multiple Conditions (Excel 2019+)
+### IFS: Multiple Conditions (Excel 2019+)
 
 \`\`\`
 =IFS(A1>100, "High", A1>50, "Medium", TRUE, "Low")
@@ -324,7 +324,7 @@ Decision-making formulas.
 =SWITCH(A1, 1, "One", 2, "Two", 3, "Three", "Other")
 \`\`\`
 
-### XOR – Exclusive OR
+### XOR: Exclusive OR
 
 \`\`\`
 =XOR(A1>10, B1>10)     // TRUE if exactly one is true

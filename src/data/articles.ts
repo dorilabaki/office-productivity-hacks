@@ -4442,7 +4442,7 @@ The practical method is a three-lens audit you run on a calendar week of your ow
 
 **Lens one: outputs.** List the five-to-seven concrete outcomes that mattered from the week. A signed contract. A merged pull request. A presentation that landed. A hire. A clear decision. Outputs, not activities.
 
-**Lens two: time.** Map backwards from each output to the time you actually spent producing it. Most people are surprised by how short the producing time is, and how long the surrounding choreography is: meetings to prepare for the meeting where the decision happened, emails about the contract, three different drafts of the slide that ended up cut. The producing time often clusters into 8–15 hours of a 45-hour week.
+**Lens two: time.** Map backwards from each output to the time you actually spent producing it. Most people are surprised by how short the producing time is, and how long the surrounding choreography is: meetings to prepare for the meeting where the decision happened, emails about the contract, three different drafts of the slide that ended up cut. The producing time often clusters into 8-15 hours of a 45-hour week.
 
 **Lens three: ratio.** Compare. The 20 percent shows up as the activities where producing time was high relative to total time spent in the area. The 80 percent shows up as the areas where you spent significant time but cannot point to an output you would defend.
 
@@ -4460,7 +4460,7 @@ Once you can name your 20%, the next move is not to eliminate the 80%. It is to 
 
 **Downgrade quality.** Some 80% work has a quality ceiling that does not pay back. A polished agenda for a 30-minute meeting between three people is overinvestment. Three bullets in the calendar invite is enough. Identify your over-polished outputs honestly.
 
-The output of these four moves is not 80% less work. It is roughly 30–40% less time on the long-tail activities, recovered into the high-leverage ones.
+The output of these four moves is not 80% less work. It is roughly 30-40% less time on the long-tail activities, recovered into the high-leverage ones.
 
 ## The Three Common Failure Modes
 
