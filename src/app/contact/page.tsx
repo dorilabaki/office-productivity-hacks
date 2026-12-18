@@ -4,6 +4,7 @@ import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/MotionWrap
 import { siteConfig } from '@/data/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact/' },
   title: 'Contact Us',
   description: 'Get in touch with Office Productivity Hacks. Questions, feedback, or collaboration inquiries welcome.',
 };

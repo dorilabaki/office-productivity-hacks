@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Table, FileSpreadsheet, Keyboard, BarChart3, Users, BookOpen, Linkedin } from 'lucide-react';
 import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/MotionWrapper';
@@ -40,6 +41,10 @@ const features = [
 ];
 
 const quickShortcuts = shortcuts[0].categories[0].shortcuts.slice(0, 5);
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export default function HomePage() {
   const featuredArticles = articles.slice(0, 3);

@@ -1,14 +1,12 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Clock, ArrowLeft, ArrowRight, Linkedin } from 'lucide-react';
+import { Clock, ArrowLeft, Linkedin } from 'lucide-react';
 import { FadeInUp } from '@/components/MotionWrapper';
-import { articles, getArticleBySlug, getAllArticleSlugs } from '@/data/articles';
-import { marked } from 'marked';
+import { getArticleBySlug, getAllArticleSlugs, getPublishedArticles } from '@/data/articles';
+import { renderMarkdown } from '@/lib/render';
 import { siteConfig } from '@/data/site';
 
-// Configure marked for synchronous parsing
-marked.use({ async: false });
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -26,11 +24,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: article.title,
     description: article.description,
+    alternates: {
+      canonical: `/resources/${article.slug}/`,
+    },
     openGraph: {
       title: article.title,
       description: article.description,
       type: 'article',
+      url: `${siteConfig.url}/resources/${article.slug}/`,
       publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt ?? article.publishedAt,
     },
   };
 }
@@ -40,9 +43,16 @@ export default async function ArticlePage({ params }: Props) {
   const article = getArticleBySlug(slug);
   if (!article) notFound();
 
-  const currentIndex = articles.findIndex(a => a.slug === slug);
-  const prevArticle = currentIndex > 0 ? articles[currentIndex - 1] : null;
-  const nextArticle = currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
+  const published = getPublishedArticles().filter(a => a.slug !== slug);
+  const byNewest = (a: { publishedAt: string }, b: { publishedAt: string }) => b.publishedAt.localeCompare(a.publishedAt);
+  const relatedArticles = [
+    ...published.filter(a => a.category === article.category).sort(byNewest),
+    ...published.filter(a => a.category !== article.category).sort(byNewest),
+  ].slice(0, 3);
+
+  const formatDate = (d: string) =>
+    new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const wasUpdated = Boolean(article.updatedAt && article.updatedAt !== article.publishedAt);
 
   const categoryColors: Record<string, string> = {
     excel: 'bg-excel-100 text-excel-700',
@@ -70,9 +80,12 @@ export default async function ArticlePage({ params }: Props) {
     "headline": article.title,
     "description": article.description,
     "datePublished": article.publishedAt,
+    "dateModified": article.updatedAt ?? article.publishedAt,
+    "mainEntityOfPage": `${siteConfig.url}/resources/${article.slug}/`,
     "author": {
       "@type": "Organization",
-      "name": "Office Productivity Hacks"
+      "name": "Office Productivity Hacks editorial team",
+      "url": `${siteConfig.url}/editorial-policy/`
     },
     "publisher": {
       "@type": "Organization",
@@ -116,6 +129,20 @@ export default async function ArticlePage({ params }: Props) {
               <FadeInUp delay={0.3}>
                 <p className="text-lg text-slate-600">{article.description}</p>
               </FadeInUp>
+
+              <FadeInUp delay={0.35}>
+                <p className="mt-6 text-sm text-slate-500">
+                  By the <Link href="/editorial-policy" className="underline underline-offset-2 hover:text-primary-600">Office Productivity Hacks editorial team</Link>
+                  {' · '}
+                  <time dateTime={article.publishedAt}>Published {formatDate(article.publishedAt)}</time>
+                  {wasUpdated && (
+                    <>
+                      {' · '}
+                      <time dateTime={article.updatedAt}>Updated {formatDate(article.updatedAt as string)}</time>
+                    </>
+                  )}
+                </p>
+              </FadeInUp>
             </div>
           </div>
         </section>
@@ -124,7 +151,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto">
               <FadeInUp>
-                <div className="article-content" dangerouslySetInnerHTML={{ __html: marked.parse(article.content) as string }} />
+                <div className="article-content" dangerouslySetInnerHTML={{ __html: renderMarkdown(article.content) }} />
               </FadeInUp>
             </div>
           </div>
@@ -162,22 +189,18 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         </section>
 
-        {(prevArticle || nextArticle) && (
+        {relatedArticles.length > 0 && (
           <section className="py-8 border-t border-slate-200">
             <div className="container-custom">
-              <div className="max-w-3xl mx-auto grid md:grid-cols-2 gap-4">
-                {prevArticle && (
-                  <Link href={`/resources/${prevArticle.slug}`} className="card p-4 group hover:border-primary-200">
-                    <div className="text-sm text-slate-500 mb-1">Previous</div>
-                    <div className="font-medium text-slate-900 group-hover:text-primary-600 transition-colors">{prevArticle.title}</div>
-                  </Link>
-                )}
-                {nextArticle && (
-                  <Link href={`/resources/${nextArticle.slug}`} className="card p-4 group hover:border-primary-200 md:text-right">
-                    <div className="text-sm text-slate-500 mb-1">Next</div>
-                    <div className="font-medium text-slate-900 group-hover:text-primary-600 transition-colors">{nextArticle.title}</div>
-                  </Link>
-                )}
+              <div className="max-w-3xl mx-auto">
+                <h2 className="text-xl font-bold text-slate-900 mb-4">Related articles</h2>
+                <div className="grid md:grid-cols-3 gap-4">
+                  {relatedArticles.map((related) => (
+                    <Link key={related.slug} href={`/resources/${related.slug}`} className="card p-4 group hover:border-primary-200">
+                      <div className="font-medium text-slate-900 group-hover:text-primary-600 transition-colors">{related.title}</div>
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           </section>

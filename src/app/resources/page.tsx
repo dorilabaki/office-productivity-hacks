@@ -6,6 +6,7 @@ import ArticleCard from '@/components/ArticleCard';
 import { getPublishedArticles } from '@/data/articles';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/resources/' },
   title: 'Resources & Articles',
   description: 'Explore our collection of Excel tutorials, Google Sheets tips, and productivity articles.',
 };

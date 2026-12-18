@@ -5,6 +5,7 @@ export interface Article {
   category: 'excel' | 'sheets' | 'word' | 'general';
   readTime: string;
   publishedAt: string;
+  updatedAt?: string;
   content: string;
   howToSteps?: {
     name: string;
@@ -907,7 +908,7 @@ A saved order only helps if it survives real use. Test these on a copy before yo
 
 ## When a Formula Is Still Better
 
-Manual ordering is right for a fixed list that doesn't change much, like months, quarters, or a regional hierarchy your leadership reads in a set order. If the order should follow the numbers, such as top ten customers by revenue, a sort rule or a formula-driven table is the better fit because it updates itself. Our guides to [GROUPBY and PIVOTBY in Excel](/resources/groupby-pivotby-excel-functions-guide-2026) and the [formula alternative to pivot tables](/resources/groupby-pivotby-excel-formula-alternative-pivot-tables) cover the formula route. If a pivot behaves oddly, [Gemini can help fix formula errors in Google Sheets](/resources/gemini-fix-formula-errors-google-sheets), and very large files are covered in [Google Sheets 20 Million Cells and Manual Calculation](/resources/google-sheets-20-million-cells-manual-calculation-2026).
+Manual ordering is right for a fixed list that doesn't change much, like months, quarters, or a regional hierarchy your leadership reads in a set order. If the order should follow the numbers, such as top ten customers by revenue, a sort rule or a formula-driven table is the better fit because it updates itself. Our guides to [GROUPBY and PIVOTBY in Excel](/resources/groupby-pivotby-excel-functions-guide-2026) and the [formula alternative to pivot tables](/resources/groupby-pivotby-excel-functions-guide-2026) cover the formula route. If a pivot behaves oddly, [Gemini can help fix formula errors in Google Sheets](/resources/gemini-fix-formula-errors-google-sheets), and very large files are covered in [Google Sheets 20 Million Cells and Manual Calculation](/resources/google-sheets-20-million-cells-manual-calculation-2026).
 
 ## Sources
 
@@ -1401,79 +1402,6 @@ Gemini's formula fixer removes the tedious part of debugging, which is locating 
 **Sources:**
 - Google Workspace Updates, "Troubleshoot formula errors quickly with Gemini in Google Sheets," June 22, 2026: https://workspaceupdates.googleblog.com/2026/06/troubleshoot-formula-errors-in-sheets.html
 - Google Docs Editors Help, "Collaborate with Gemini in Google Sheets": https://support.google.com/docs/answer/14356410
-`,
-  },
-  {
-    slug: "excel-copilot-plan-mode-review-edits-2026",
-    title: "Excel's New Plan Mode: How to Review Copilot's Edits Before They Touch Your Data",
-    description: "Excel's April 2026 update lets Copilot rewrite your workbook directly, but two new controls, the Chat/Edit switcher and Plan mode, let you see exactly what it intends to do first. Here's how to use them so Copilot never silently breaks a sheet you care about.",
-    category: "excel",
-    readTime: "8 min read",
-    publishedAt: "2026-07-16",
-    content: `# Excel's New Plan Mode: How to Review Copilot's Edits Before They Touch Your Data
-
-For most of the last two years, Copilot in Excel was a talker. You asked it a question, it suggested a formula or explained a feature, and you did the actual work of typing things into cells. That arrangement had one quiet advantage: Copilot could not break anything, because it never touched your data.
-
-That has changed. In the April 2026 update, Microsoft moved Copilot from suggesting edits to making them. It now writes formulas into your cells, reformats ranges, restructures tables, and builds content directly in the workbook. Useful, and also a little nerve-wracking, because a tool that can fix your sheet in one prompt can also mangle it in one prompt.
-
-Microsoft clearly anticipated the nervousness, because the same release added two controls whose entire job is to keep you in charge of what Copilot does. If you use Excel with Copilot at all, these two features are the ones worth learning first. Here is what they are and how to use them so the AI never surprises you.
-
-## What Actually Changed in April 2026
-
-According to Microsoft's official Excel blog for April 2026, the update centers on new Edit with Copilot capabilities across Excel for Windows, Mac, and the web. The headline additions are a Chat/Edit switcher, a Plan mode, clearer change tracking, and the ability to use Python directly from Copilot. The release also brought newer underlying models into the experience, including OpenAI's GPT-5.5 and Anthropic's Claude Opus 4.7. Separately, Microsoft announced that Copilot's agentic capabilities in Word, Excel, and PowerPoint reached general availability on April 22, 2026.
-
-Strip away the branding and the practical shift is simple. Copilot can now act, not just advise. The rest of this article is about staying in control of that.
-
-## Control One: The Chat/Edit Switcher
-
-The first thing to find is a small switcher that now sits above the Copilot prompt box. It has two positions, and the difference between them is the difference between a consultant and a contractor.
-
-**Chat only** keeps Copilot in its old, safe lane. It answers questions, suggests formulas, and offers guidance, but it does not make direct changes to your file. Nothing it says lands in a cell until you put it there yourself.
-
-**Allow editing** turns Copilot loose on the workbook. It creates content, applies formatting, writes formulas, and makes app-native edits on its own.
-
-Here is the detail that matters most, and that catches people off guard: Microsoft says that for many users with Copilot access, Allow editing is on by default. In other words, unless you check, Copilot may already be in the mode where it can change your sheet the moment you send a prompt. That is fine for a scratch workbook. It is not fine for the quarterly model your finance team depends on.
-
-The habit to build is a two-second glance at the switcher before you prompt. When you are exploring, learning, or working on something you cannot afford to have quietly altered, put it in Chat only. When you genuinely want Copilot to do the work and you have a way to review it, switch to Allow editing. Treat the switch like the difference between asking a colleague what they think and handing them the keyboard.
-
-## Control Two: Plan Mode
-
-The second control is the one that turns Copilot from a black box into something you can actually supervise.
-
-When you give Copilot a multi-step or high-impact task, Plan mode has it outline a clear, step-by-step approach before it changes anything in the workbook. You see what it intends to do, which data and capabilities it plans to use, and in what order. Then you can review the plan, adjust it, and only approve it once it matches what you actually wanted.
-
-This is a bigger deal than it sounds, and the reason is a familiar one to anyone who has been burned by an AI tool. The failure mode with automated edits is not usually a wrong formula you can spot. It is Copilot confidently doing the wrong thing across fifty cells because it misread your intent. When the plan is visible up front, you catch the misunderstanding while it is still just a plan, before it has rewritten anything. The cost of a bad plan is clicking edit. The cost of a bad edit is rebuilding your sheet.
-
-A practical way to use it: for anything beyond a trivial one-cell change, read the plan the way you would read a junior analyst's outline before they run with a task. Look at whether it correctly understood which range you meant, whether it is about to overwrite data you wanted to keep, and whether the steps are in a sensible order. Adjust anything that looks off, and only then let it proceed.
-
-## Control Three: Seeing What It Did
-
-Reviewing the plan handles what Copilot is about to do. The update also makes it easier to see what it already did. Copilot now highlights its changes directly on the grid and marks any modified sheet with a green tab indicator. Those visual cues stay put during a Copilot turn and clear once you are finished, so you can scan exactly what moved without hunting through the workbook cell by cell.
-
-Combined with Excel's normal undo, this gives you a reasonable safety net: preview with Plan mode, execute, scan the highlighted changes, and undo in one keystroke if the result is not what you wanted. It is not a substitute for keeping a backup copy of anything genuinely important, which you should still do. But it closes the gap between Copilot making a change and you noticing it.
-
-## The Python Layer, Briefly
-
-The April update also lets Copilot use Python directly inside Edit with Copilot, so it can transform data, build visualizations, and complete complex multi-step analysis in place rather than just writing worksheet formulas. This is powerful, and it is also exactly the kind of capability where Plan mode earns its keep, because a Python step is far harder to eyeball than a SUM formula. If you want the deeper background on how Python landed in Excel and what it can do, we walked through it in our guide to [using Python in Excel to automate hours of work](/resources/python-in-excel-2026-automate-hours). The short version for this article: when Copilot proposes a Python step, reviewing the plan first is not optional caution, it is the only practical way to know what is about to happen.
-
-## A Simple Workflow That Keeps You in Charge
-
-Putting it together, here is a routine that lets you get the speed of Copilot editing without handing it your workbook blind.
-
-First, check the switcher. Chat only for anything you cannot afford to have changed, Allow editing when you are ready to let it work. Second, keep a copy of any workbook that matters before you turn Copilot loose on it. Thirty seconds of duplication beats an afternoon of reconstruction. Third, use Plan mode for anything multi-step, and actually read the plan rather than clicking through it. Fourth, after the edit, scan the highlighted cells and the green sheet tabs to confirm Copilot did what you approved. Fifth, if anything is off, undo and re-prompt with a tighter instruction.
-
-None of this is heavy process. It is four glances and a habit, and it is the difference between Copilot being a tool you trust and one you are quietly afraid of.
-
-## Where This Fits
-
-This update is part of a broader shift from AI that talks to AI that acts, the same shift showing up across every office tool, not just Excel. If you want to understand the bigger pattern, and how to work with autonomous AI without losing control of the output, our sister site's guide to [how to use AI agents](https://howdoiuse.ai/resources/how-to-use-ai-agents) is a good primer. And if you are specifically interested in how Edit with Copilot handles bigger jobs on files saved to your own machine, we covered that in our piece on [Copilot's multi-step edits on local files](/resources/edit-with-copilot-work-iq-excel-local-files-2026).
-
-The tools are getting more capable fast. The skill worth building is not memorizing every new button. It is keeping a clear line between what you have asked the AI to do and what it is actually about to do to your data. In this release, the switcher and Plan mode are how you hold that line.
-
-## Sources
-
-- Microsoft, What's New in Excel (April 2026), official Excel Blog: details the Chat/Edit switcher, Plan mode, change highlighting with green tab indicators, Python in Edit with Copilot, and the GPT-5.5 and Claude Opus 4.7 models; notes Allow editing is enabled by default for many users. https://techcommunity.microsoft.com/blog/excelblog/whats-new-in-excel-april-2026/4502696
-- Microsoft 365 Blog, Copilot's agentic capabilities in Word, Excel, and PowerPoint are generally available (April 22, 2026). https://www.microsoft.com/en-us/microsoft-365/blog/2026/04/22/copilots-agentic-capabilities-in-word-excel-and-powerpoint-are-generally-available/
 `,
   },
   {
@@ -2195,7 +2123,7 @@ The goal isn't to eliminate all decisions. It's to eliminate the unimportant one
     description: "Master these essential Excel keyboard shortcuts to dramatically boost your productivity. From navigation to formatting, these shortcuts will transform how you work with spreadsheets.",
     category: "excel",
     readTime: "8 min read",
-    publishedAt: "2024-12-15",
+    publishedAt: "2026-01-02",
     howToSteps: [
       { name: "Learn Navigation Shortcuts", text: "Start with Ctrl+Home to jump to cell A1 and Ctrl+End to go to the last used cell. These are foundational for quick navigation." },
       { name: "Master Selection Shortcuts", text: "Use Ctrl+Shift+End to select from current cell to the last used cell. Shift+Space selects entire row, Ctrl+Space selects entire column." },
@@ -2314,7 +2242,7 @@ Start with three shortcuts today. Your future self will thank you.`
     description: "A comprehensive comparison of Excel's two most popular lookup functions. Learn when to use each and why XLOOKUP is often the better choice.",
     category: "excel",
     readTime: "10 min read",
-    publishedAt: "2024-12-10",
+    publishedAt: "2026-01-02",
     content: `# VLOOKUP vs XLOOKUP: Which Should You Use?
 
 For years, VLOOKUP was the undisputed champion of Excel lookup functions. Then Microsoft introduced XLOOKUP in 2019, and everything changed. But which one should you actually use? Let's break it down.
@@ -2468,7 +2396,7 @@ Keep VLOOKUP in your toolkit for compatibility scenarios, but embrace XLOOKUP fo
     description: "Learn how to transform raw data into powerful insights with Excel pivot tables. This step-by-step guide will have you analyzing data like a pro in minutes.",
     category: "excel",
     readTime: "6 min read",
-    publishedAt: "2024-12-05",
+    publishedAt: "2026-01-02",
     howToSteps: [
       { name: "Prepare Your Data", text: "Ensure your data has clear headers in the first row with no blank columns or rows. Each column should contain one type of data." },
       { name: "Select Your Data Range", text: "Click any cell within your data, or select the entire range you want to analyze. Excel will automatically detect the data boundaries." },
@@ -2643,7 +2571,7 @@ Start with simple analyses: totals by category. Then experiment with multiple di
     description: "Essential Google Sheets formulas that will boost your productivity. From QUERY to ARRAYFORMULA, master the functions that set Sheets apart.",
     category: "sheets",
     readTime: "12 min read",
-    publishedAt: "2024-11-28",
+    publishedAt: "2026-01-02",
     content: `# Google Sheets Formulas Every Professional Needs
 
 Google Sheets has evolved from a simple online spreadsheet into a powerful data analysis tool. While it shares many functions with Excel, Sheets has unique formulas that can supercharge your productivity. Here are the essential ones every professional should know.
@@ -2923,7 +2851,7 @@ Start with QUERY and ARRAYFORMULA. They'll have the biggest impact on your produ
     description: "Transform chaotic spreadsheets into analysis-ready data. Learn essential data cleaning techniques including removing duplicates, fixing formatting, and standardizing entries.",
     category: "excel",
     readTime: "11 min read",
-    publishedAt: "2024-11-20",
+    publishedAt: "2026-01-02",
     howToSteps: [
       { name: "Remove Duplicates", text: "Select your data range, go to Data > Remove Duplicates. Choose which columns to check for duplicate values and click OK." },
       { name: "Trim Extra Spaces", text: "Use =TRIM(A1) to remove leading, trailing, and extra spaces between words. Copy results and Paste Special > Values to replace originals." },
@@ -3438,7 +3366,7 @@ Start small: one prospect list, one competitor analysis, one market research she
     description: "Microsoft's Copilot Agent Mode in Excel goes beyond answering questions. It plans multi-step workflows, writes formulas, builds charts, and iterates until the output matches your intent. Here's how to use it effectively.",
     category: "excel",
     readTime: "7 min read",
-    publishedAt: "2026-03-26",
+    publishedAt: "2026-04-15",
     howToSteps: [
       { name: "Open Agent Mode in Excel", text: "Open any workbook in Excel for Windows, Mac, or Web. Click the Copilot icon in the ribbon. In the Copilot pane, look for the Agent Mode toggle (available since January 2026 on desktop, December 2025 on web)." },
       { name: "Write a Multi-Step Prompt", text: "Describe your full workflow in one prompt. For example: 'Create a quarterly budget tracker with revenue, expenses, and profit columns for Q1-Q4, add SUM formulas, conditional formatting for negative values, and a bar chart comparing quarters.'" },
@@ -3535,7 +3463,7 @@ The key mindset shift: stop thinking of Copilot as a helper that answers questio
     description: "Excel 365 now includes a built-in TRANSLATE function that converts text between languages directly in cells. Here's how to use it for multilingual reports, international client data, and global team collaboration.",
     category: "excel",
     readTime: "8 min read",
-    publishedAt: "2026-04-06",
+    publishedAt: "2026-04-15",
     howToSteps: [
       { name: "Open a Workbook in Excel 365", text: "The TRANSLATE function requires Excel 365 (Microsoft 365 subscription) and an active internet connection. It won't work in Excel 2021 or earlier standalone versions." },
       { name: "Enter the TRANSLATE Formula", text: "In any cell, type =TRANSLATE(A2, \"en\", \"es\") to translate the text in cell A2 from English to Spanish. Replace the language codes with your source and target languages." },
@@ -3683,168 +3611,6 @@ The fastest way to test TRANSLATE:
 If you see the Spanish translation appear, you're set. If you get a #NAME? error, your Excel version doesn't support TRANSLATE yet. Check for updates or switch to Excel for the web, which gets new functions first.
 
 Start with a small dataset. Translate 10-20 rows, verify the quality, then scale. For business-critical translations, always have a native speaker review the output before publishing or sending to clients.`
-  },
-  {
-    slug: "groupby-pivotby-excel-formula-alternative-pivot-tables",
-    title: "GROUPBY and PIVOTBY: Excel's Formula Alternative to Pivot Tables",
-    description: "Excel's GROUPBY and PIVOTBY functions let you summarize data with a single formula that updates automatically. Here's how to use them, when to pick them over pivot tables, and the exact syntax.",
-    category: "excel",
-    readTime: "9 min read",
-    publishedAt: "2026-04-16",
-    howToSteps: [
-      { name: "Confirm You Have Microsoft 365", text: "GROUPBY and PIVOTBY reached general availability for Current Channel users on September 25, 2024. They only work in Excel with an active Microsoft 365 subscription. If your formula returns #NAME?, your version doesn't include them yet." },
-      { name: "Start with a Clean Data Range", text: "Your source data should be structured as a table with clear headers. Each column needs consistent data types. Messy ranges with blank rows or merged cells break both functions." },
-      { name: "Write Your First GROUPBY Formula", text: "With data in A1:C100, type =GROUPBY(A2:A100, B2:B100, SUM) to group by column A and sum column B. Three arguments: what to group by, what to aggregate, how to aggregate it." },
-      { name: "Convert to PIVOTBY for Two-Dimensional Summaries", text: "To cross-tabulate, use =PIVOTBY(A2:A100, B2:B100, C2:C100, SUM). The first argument becomes row headers, the second becomes column headers, the third is the values being aggregated." },
-      { name: "Add Field Headers and Totals", text: "Use the fourth argument to control headers (3 shows headers, 0 hides them) and fifth argument to control totals (0 = no totals, 2 = grand total only, 3 = subtotals and grand total). Example: =GROUPBY(A2:A100, B2:B100, SUM, 3, 2)." }
-    ],
-    content: `# GROUPBY and PIVOTBY: Excel's Formula Alternative to Pivot Tables
-
-Pivot tables have been Excel's answer to data summarization for almost 30 years. They work, but they come with friction. You have to click Refresh when data changes. Formatting resets unexpectedly. You can't easily reference a pivot cell in another formula.
-
-Microsoft's GROUPBY and PIVOTBY functions solve all three problems. They reached general availability on September 25, 2024, for Microsoft 365 Current Channel users. If you build repeated data summaries, they're worth learning.
-
-## What the Functions Actually Do
-
-GROUPBY summarizes a list by one or more columns. Give it three things: what to group by, what to aggregate, and which aggregation function to use. You get a dynamic array that updates the moment your source data changes.
-
-PIVOTBY does the same thing but adds column grouping. Where GROUPBY gives you a list, PIVOTBY gives you a cross-tabulation. It's the same mental model as a pivot table's Rows and Columns fields, except it's a formula.
-
-Both functions live in the spilled array family alongside FILTER, SORT, UNIQUE, and XLOOKUP. That means they return an entire range from a single cell, and they recalculate instantly when dependencies change.
-
-## GROUPBY Syntax
-
-\`=GROUPBY(row_fields, values, function, [field_headers], [total_depth], [sort_order], [filter_array])\`
-
-**row_fields** (required): the column or columns to group by. Can be a single column or multiple columns stacked with HSTACK.
-
-**values** (required): the column to aggregate. Usually numeric.
-
-**function** (required): the aggregation function. Built-in options include SUM, AVERAGE, COUNT, COUNTA, MAX, MIN, PRODUCT, MEDIAN, MODE.SNGL, STDEV.S, STDEV.P, VAR.S, VAR.P, ARRAYTOTEXT, CONCAT, and PERCENTOF. You can also pass any LAMBDA function.
-
-**field_headers** (optional): controls header display. 0 = no headers, 1 = show headers from source, 2 = generate headers, 3 = show and generate.
-
-**total_depth** (optional): controls totals. 0 = none, 1 = grand total at top, 2 = grand total at bottom, -1 = subtotals and grand total at top, -2 = subtotals and grand total at bottom, 2 or 3 = various configurations.
-
-**sort_order** (optional): sorts the output. Positive numbers sort ascending, negative sort descending, and the number refers to the column position.
-
-**filter_array** (optional): a boolean array the same length as your data that includes rows where TRUE.
-
-## PIVOTBY Syntax
-
-\`=PIVOTBY(row_fields, col_fields, values, function, [field_headers], [row_total_depth], [row_sort_order], [col_total_depth], [col_sort_order], [filter_array], [relative_to])\`
-
-The first four arguments are the only required ones. PIVOTBY adds col_fields as the second argument. Everything else maps to the equivalent GROUPBY parameter, with extra controls for column totals and sorting.
-
-## Three Practical Examples
-
-**Example 1: Sales by region with a running total.**
-
-You have a table of orders with Region in column A and Revenue in column B across 500 rows.
-
-\`=GROUPBY(A2:A501, B2:B501, SUM, 3, 2)\`
-
-This returns a list of regions with their total revenue, with field headers and a grand total at the bottom. Change any value in column B and the result updates instantly.
-
-**Example 2: Monthly sales by product category.**
-
-With Date in column A, Category in column B, and Revenue in column C, get a month-by-month breakdown.
-
-\`=PIVOTBY(TEXT(A2:A501, "mmm yyyy"), B2:B501, C2:C501, SUM, 3, 2, 1, 2)\`
-
-Rows become months, columns become categories, values are summed revenue, and both row and column totals are included. The TEXT function converts dates into readable month labels for the row grouping.
-
-**Example 3: Average deal size by sales rep, filtered to closed deals.**
-
-With Rep in column A, Status in column B, and Deal Size in column D:
-
-\`=GROUPBY(A2:A501, D2:D501, AVERAGE, 3, 2, -2, B2:B501="Closed")\`
-
-The filter_array limits the calculation to rows where Status equals "Closed," the function averages deal sizes, and the negative sort_order of -2 sorts results by the second column descending.
-
-## When GROUPBY Beats Pivot Tables
-
-**When your data updates frequently.** Pivot tables require manual refresh. GROUPBY results update instantly. For dashboards connected to live data sources or models with frequent inputs, this is the difference between a tool that gets used and one that gets abandoned.
-
-**When you need to reference results in other formulas.** You can wrap GROUPBY output in other functions, feed it into charts, or use it as a lookup source. Pivot table cells are hard to reference reliably because they move when the pivot updates.
-
-**When formatting needs to survive data changes.** Pivot table formatting often breaks when you refresh. Formulas keep their formatting intact because the output range remains stable.
-
-**When you need custom aggregations.** GROUPBY accepts any LAMBDA function, which means you can aggregate with logic that pivot tables can't express. Weighted averages, conditional counts, and custom text joins are all possible.
-
-**When you want reproducible workbooks.** A GROUPBY formula is visible and auditable. A pivot table configuration is buried in dialog boxes and takes longer to document.
-
-## When Pivot Tables Still Win
-
-GROUPBY and PIVOTBY aren't replacements for every pivot table use case.
-
-**Interactive exploration.** If you need to drag fields around, drill into detail, or slice data with slicers, pivot tables remain more flexible. GROUPBY requires editing the formula each time.
-
-**Very large datasets.** Pivot tables with pivot cache are optimized for millions of rows. GROUPBY works on ranges, which can slow down with extremely large data.
-
-**Stakeholders who don't use Excel 365.** If your workbook is opened in Excel 2021 or older, GROUPBY returns #NAME? errors. Pivot tables work everywhere.
-
-**Complex layouts with multiple value fields.** Pivot tables can display SUM and AVERAGE side by side with a couple of clicks. GROUPBY needs separate formulas or nested LAMBDAs to achieve the same output.
-
-A reasonable rule: use GROUPBY and PIVOTBY for anything that needs to live in a dashboard or feed another calculation. Use pivot tables for ad-hoc exploration and reports where interactivity matters.
-
-## LAMBDA as Aggregation Function
-
-The hidden superpower is LAMBDA support. Built-in aggregations cover common cases, but custom LAMBDAs handle the rest.
-
-Weighted average by quantity:
-
-\`=GROUPBY(A2:A501, HSTACK(B2:B501, C2:C501), LAMBDA(x, SUMPRODUCT(TAKE(x,,1), TAKE(x,,-1)) / SUM(TAKE(x,,-1))))\`
-
-Count of distinct values:
-
-\`=GROUPBY(A2:A501, B2:B501, LAMBDA(x, COUNTA(UNIQUE(x))))\`
-
-Concatenated list of values with commas:
-
-\`=GROUPBY(A2:A501, B2:B501, LAMBDA(x, TEXTJOIN(", ", TRUE, x)))\`
-
-These aren't possible in standard pivot tables without power query or calculated fields that require extra setup.
-
-## Common Errors and How to Fix Them
-
-**#NAME? error.** Your Excel version doesn't support the function. Check your Microsoft 365 subscription and update channel. Excel for the web gets functions first, so test there if desktop is behind.
-
-**#CALC! error.** Usually means your function argument isn't returning a single value when GROUPBY tries to aggregate. Check that your LAMBDA ends with a scalar result, not an array.
-
-**#VALUE! error.** Argument shapes don't match. The values column must be the same length as the row_fields column. Filter arrays must also match the source length.
-
-**Empty output.** Often caused by filter_array returning all FALSE. Check your filter condition.
-
-**Totals appearing in wrong places.** Total_depth uses positive numbers for bottom placement and negative for top. Swap the sign to move totals.
-
-## Performance Considerations
-
-For most business datasets, GROUPBY performance is excellent. On ranges under 100,000 rows with simple aggregations, recalculation is near-instant.
-
-Performance degrades with two patterns. First, complex LAMBDA aggregations called on large datasets. A LAMBDA that internally sorts, filters, or does multiple passes will slow down proportionally. Second, multiple GROUPBY formulas referencing the same large range. Excel recalculates each one independently.
-
-Optimizations that help: convert your source range to a proper Excel Table so the formula can reference the table structure, use helper columns for expensive intermediate calculations, and consider breaking complex PIVOTBY formulas into multiple simpler ones when clarity matters more than density.
-
-## Getting Started
-
-The fastest way to learn is to replace one existing pivot table with GROUPBY.
-
-1. Identify a simple pivot table in an existing workbook. One that groups by one field and sums one value.
-2. Set up a GROUPBY formula in an empty area: \`=GROUPBY(grouping_range, values_range, SUM, 3, 2)\`
-3. Compare the output. Numbers should match exactly.
-4. Add field headers and totals to match the pivot table's appearance.
-5. Change a value in the source data. Watch both update. The pivot needs a refresh. The formula updates instantly.
-
-Once the first replacement works, PIVOTBY for two-dimensional summaries is a small extension. Most users can be productive with both within a few hours of practice.
-
-For deeper AI-driven data analysis workflows that combine these functions with Copilot, see our [guide to Excel's Copilot Agent Mode](/resources/excel-copilot-agent-mode-guide). And if you're looking to apply this level of data automation beyond spreadsheets, [How Do I Use AI](https://howdoiuse.ai) covers broader AI productivity tools and workflows.
-
-## The Bottom Line
-
-GROUPBY and PIVOTBY aren't pivot table replacements. They're a parallel approach that wins in any case where your output needs to be dynamic, referenceable, or formula-driven. For analysts building dashboards, financial models, or recurring reports, they're among the most useful functions Microsoft has added to Excel in the past decade.
-
-The three-argument minimum makes them approachable. The LAMBDA support makes them powerful. The instant updates make them reliable. Worth the afternoon it takes to become fluent.`
   },
   {
     slug: "excel-financial-model-auditable",
@@ -4906,7 +4672,7 @@ But that's a separate deep dive. For now, master ARRAYFORMULA with basic formula
     description: "Google Sheets now includes built-in AI features that can generate charts, complete data patterns, and write formulas automatically. Learn how to use Duet AI to work smarter with your spreadsheets.",
     category: "sheets",
     readTime: "7 min read",
-    publishedAt: "2026-05-15",
+    publishedAt: "2026-05-31",
     howToSteps: [
       { name: "Enable Duet AI", text: "Open your Google Sheet and look for the Duet AI icon (magic wand) in the toolbar. Click it to activate AI features. You may need to enable it in your workspace settings if it's not visible." },
       { name: "Use Explore for Instant Analysis", text: "Click Explore at the bottom right of your sheet. Duet AI analyzes your data and suggests relevant charts, pivot tables, and insights. No formulas required." },
@@ -5171,7 +4937,7 @@ AI-generated formulas and summaries still need checking before they reach a repo
     description: "Learn the essential keyboard shortcuts in Google Sheets to work faster and eliminate hours of manual clicking. Includes specific time savings data.",
     category: "sheets",
     readTime: "6 min read",
-    publishedAt: "2026-05-26",
+    publishedAt: "2026-05-31",
     howToSteps: [
       { name: "Audit Your Current Workflow", text: "Identify 3-5 tasks you perform daily in Google Sheets. Note whether you use mouse or keyboard for each. Most people use mouse for 60-70% of actions that have keyboard shortcuts." },
       { name: "Learn One Shortcut Per Day", text: "Don't try to memorize all shortcuts at once. Pick one that matches your most-repeated task. Use it intentionally for 3 days until it becomes automatic." },

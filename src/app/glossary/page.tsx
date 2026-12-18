@@ -5,6 +5,7 @@ import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/MotionWrap
 import { glossaryTerms } from '@/data/glossary';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/glossary/' },
   title: 'Glossary',
   description: 'Definitions and explanations for common Excel and Google Sheets terms, functions, and concepts.',
 };

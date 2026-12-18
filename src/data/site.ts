@@ -36,6 +36,7 @@ export const siteConfig = {
     company: [
       { name: "About", href: "/about" },
       { name: "Contact", href: "/contact" },
+      { name: "Editorial policy", href: "/editorial-policy" },
       { name: "FAQ", href: "/faq" },
       { name: "Feed", href: "/feed" }
     ],
@@ -48,11 +49,12 @@ export const siteConfig = {
   socialLinks: {
     linkedin: "https://www.linkedin.com/company/office-productivity-hacks"
   },
+  // Only figures that can be checked: LinkedIn followers, and counts of what is on this site.
   stats: [
-    { value: "+115k", label: "professionals boosting productivity" },
-    { value: "500+", label: "Tips & Shortcuts" },
-    { value: "50K+", label: "Professionals Helped" },
-    { value: "4.9/5", label: "Content Rating" }
+    { value: "+115k", label: "LinkedIn followers" },
+    { value: "140+", label: "Keyboard shortcuts" },
+    { value: "40+", label: "In-depth articles" },
+    { value: "6", label: "Step-by-step guides" }
   ],
   features: [
     {

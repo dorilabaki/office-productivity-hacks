@@ -6,6 +6,7 @@ import { faqItems } from '@/data/faq';
 import FAQAccordion from './FAQAccordion';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/faq/' },
   title: 'Frequently Asked Questions',
   description: 'Common questions about Excel, Google Sheets, and productivity answered. Find tips on VLOOKUP, XLOOKUP, SUMIFS, ARRAYFORMULA, keyboard shortcuts, and more.',
 };

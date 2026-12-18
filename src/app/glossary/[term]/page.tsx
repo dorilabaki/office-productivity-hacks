@@ -5,9 +5,8 @@ import { ArrowLeft, BookOpen, Code } from 'lucide-react';
 import { FadeInUp } from '@/components/MotionWrapper';
 import { glossaryTerms, getGlossaryTermBySlug, getAllGlossaryTermSlugs } from '@/data/glossary';
 import { siteConfig } from '@/data/site';
-import { marked } from 'marked';
+import { renderMarkdown } from '@/lib/render';
 
-marked.use({ async: false });
 
 interface Props {
   params: Promise<{ term: string }>;
@@ -23,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!term) return { title: 'Term Not Found' };
 
   return {
+    alternates: { canonical: `/glossary/${term.slug}/` },
     title: `${term.term} - Glossary`,
     description: term.definition,
   };
@@ -98,7 +98,7 @@ export default async function GlossaryTermPage({ params }: Props) {
               )}
 
               <FadeInUp delay={0.1}>
-                <div className="article-content" dangerouslySetInnerHTML={{ __html: marked.parse(term.content) as string }} />
+                <div className="article-content" dangerouslySetInnerHTML={{ __html: renderMarkdown(term.content) }} />
               </FadeInUp>
 
               {relatedTerms.length > 0 && (

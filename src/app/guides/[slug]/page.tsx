@@ -5,10 +5,8 @@ import { Clock, ArrowLeft, Linkedin, BookOpen } from 'lucide-react';
 import { FadeInUp } from '@/components/MotionWrapper';
 import { guides, getGuideBySlug, getAllGuideSlugs } from '@/data/guides';
 import { siteConfig } from '@/data/site';
-import { marked } from 'marked';
+import { renderMarkdown } from '@/lib/render';
 
-// Configure marked for synchronous parsing
-marked.use({ async: false });
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -24,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide) return { title: 'Guide Not Found' };
 
   return {
+    alternates: { canonical: `/guides/${guide.slug}/` },
     title: guide.title,
     description: guide.description,
     openGraph: {
@@ -89,7 +88,7 @@ export default async function GuidePage({ params }: Props) {
             <div className="max-w-4xl mx-auto">
               <div className="grid lg:grid-cols-[1fr_250px] gap-8">
                 <FadeInUp>
-                  <div className="article-content" dangerouslySetInnerHTML={{ __html: marked.parse(guide.content) as string }} />
+                  <div className="article-content" dangerouslySetInnerHTML={{ __html: renderMarkdown(guide.content) }} />
                 </FadeInUp>
 
                 <aside className="hidden lg:block">

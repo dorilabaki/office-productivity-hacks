@@ -5,6 +5,7 @@ import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/MotionWrap
 import { guides } from '@/data/guides';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guides/' },
   title: 'Comprehensive Guides',
   description: 'In-depth guides to master Excel formulas, Google Sheets, and office productivity tools.',
 };

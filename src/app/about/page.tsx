@@ -5,6 +5,7 @@ import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/MotionWrap
 import { siteConfig } from '@/data/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about/' },
   title: 'About Us',
   description: 'Learn about Office Productivity Hacks - helping 115,000+ professionals work smarter with Excel, Google Sheets, and productivity tips.',
 };
@@ -33,8 +34,7 @@ const milestones = [
   { year: "2022", event: "Expanded to Google Sheets content" },
   { year: "2023", event: "Crossed 50,000 followers milestone" },
   { year: "2024", event: "115,000+ professionals in our community" },
-  { year: "2025", event: "Launched this website with guides, glossary, and toolkit" },
-  { year: "2026", event: "Expanding content library and free resources" },
+  { year: "2026", event: "Launched this website with articles, guides, a glossary and a free toolkit" },
 ];
 
 export default function AboutPage() {

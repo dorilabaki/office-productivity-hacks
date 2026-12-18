@@ -16,7 +16,7 @@ export const guides: Guide[] = [
     description: "A comprehensive guide covering every essential Excel formula category. From basic calculations to advanced array formulas, this is your complete reference for mastering Excel functions.",
     category: "excel",
     readTime: "25 min read",
-    publishedAt: "2024-12-01",
+    publishedAt: "2026-01-02",
     tableOfContents: [
       { id: "introduction", title: "Introduction", level: 1 },
       { id: "math-functions", title: "Mathematical Functions", level: 1 },
@@ -514,7 +514,7 @@ Remember: the best formula is the one that's correct, readable, and maintainable
     description: "Your complete journey from Sheets novice to power user. This comprehensive guide covers everything from basic navigation to advanced QUERY functions and automation.",
     category: "sheets",
     readTime: "30 min read",
-    publishedAt: "2024-11-15",
+    publishedAt: "2026-01-02",
     tableOfContents: [
       { id: "getting-started", title: "Getting Started", level: 1 },
       { id: "essential-functions", title: "Essential Functions", level: 1 },

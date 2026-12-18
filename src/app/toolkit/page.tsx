@@ -5,6 +5,7 @@ import { siteConfig } from '@/data/site';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/toolkit/' },
   title: 'Free Office Productivity Cheat Sheet Bundle',
   description:
     'Get instant access to our ultimate cheat sheet bundle: top Excel formulas, Google Sheets functions, and keyboard shortcuts trusted by 115K+ professionals.',
